@@ -1,0 +1,25 @@
+{
+  "name": "captain-drift",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A space game where you fly yourself or train your own autopilot.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "check": "prettier --check . && tsc --noEmit && vitest run"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

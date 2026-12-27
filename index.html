@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Captain Drift</title>
+    <meta
+      name="description"
+      content="A space game in your browser. Fly yourself or train your own autopilot."
+    />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="wrap"><canvas id="c"></canvas></div>
+    <div id="bar" hidden>
+      <button id="speed" hidden>Speed 1×</button
+      ><button id="see" aria-pressed="false" hidden>Show thoughts</button><button id="back">Menu</button>
+    </div>
+    <div class="scr" id="menu">
+      <h1 id="t">Captain Drift</h1>
+      <p id="s"></p>
+      <div class="modes">
+        <button class="main" id="quick">
+          <b>Quick game</b
+          ><span>15 stages, 3 bosses. Collect points, level up and pick upgrades.</span></button
+        ><button class="main" id="story"><b>Story</b><span id="sinfo"></span></button>
+      </div>
+      <div class="top">
+        <label class="in">Difficulty<select data-hard></select></label>
+        <p data-hint class="sm"></p>
+      </div>
+      <p id="lock" class="lock"></p>
+      <div class="b"><button id="cap">Train your captain</button><button id="relax">Screensaver</button></div>
+      <p class="sm">
+        WASD or arrow keys drive. A and D steer while you go forward or back. Space or a click fires ahead.
+        P&nbsp;pauses.
+      </p>
+      <p class="touch sm">You need a keyboard to fly yourself. Training a captain works with touch.</p>
+    </div>
+    <div class="scr" id="setup" hidden>
+      <h2>Choose your captain</h2>
+      <div class="b">
+        <label class="in">Name<input type="text" id="qname" maxlength="14" value="Nova" /></label
+        ><label class="in">Difficulty<select data-hard></select></label>
+      </div>
+      <div class="types" id="ships"></div>
+      <button data-menu>Menu</button>
+    </div>
+    <div class="scr" id="hangar" hidden>
+      <h2>Hangar</h2>
+      <p id="hsay" role="status"></p>
+      <div class="top">
+        <label class="in">Mission<select id="mission"></select></label
+        ><label class="in">Difficulty<select data-hard></select></label>
+        <p id="mhint"></p>
+        <strong id="scrap"></strong>
+      </div>
+      <div class="shop" id="shop"></div>
+      <div class="b">
+        <button class="main" id="go">Fly mission</button><button id="wipe">Start over</button
+        ><button data-menu>Menu</button>
+      </div>
+    </div>
+    <div class="scr" id="pick" hidden>
+      <h2 id="up">Level up</h2>
+      <p class="sm">Pick an upgrade with 1, 2 or 3</p>
+      <div id="cards"></div>
+      <button id="re"></button>
+    </div>
+    <div class="scr" id="hub" hidden>
+      <h2 id="hn"></h2>
+      <div class="grid">
+        <div class="card">
+          <div class="two">
+            <label>Name<input type="text" id="name" maxlength="14" /></label
+            ><label
+              >Colour<select id="colour">
+                <option value="#f4f6ff">White</option>
+                <option value="#7dffb2">Mint</option>
+                <option value="#ffd166">Gold</option>
+                <option value="#ff8fd0">Pink</option>
+              </select></label
+            >
+          </div>
+          <h3>What he can do</h3>
+          <div id="skill"></div>
+          <div id="hint">
+            <p id="info"></p>
+            <div class="b" id="tipbox" style="justify-content: start">
+              <button data-more="1">Do it more</button><button data-more="0">Do it less</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="lv">
+            <h3 id="lvl"></h3>
+            <strong id="left"></strong>
+          </div>
+          <p id="say" role="status"></p>
+          <ul id="seen"></ul>
+          <canvas id="chart" role="img" aria-label="Points in his training flights"></canvas>
+          <ol id="log"></ol>
+          <h3>Other ways to teach him</h3>
+          <div class="less">
+            <button id="ab"><b>Better or worse</b><span>Two flights, you choose</span></button
+            ><button id="show"><b>Show him</b><span>Fly 40 seconds, he copies you</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="b" style="align-items: end">
+        <label class="in">Difficulty<select data-hard></select></label
+        ><button class="main" id="fly">Let him fly</button><button id="full">Full game</button
+        ><button id="fresh">New captain</button><button id="quit">Menu</button>
+      </div>
+    </div>
+    <div id="coach" hidden>
+      <p id="heard" role="status"></p>
+      <div class="b" id="tips"></div>
+    </div>
+    <div class="scr" id="crew" hidden>
+      <h2>Choose your captain</h2>
+      <p class="sm">He starts with this character. Let him fly and tell him what to do better.</p>
+      <div class="types" id="types"></div>
+    </div>
+    <div class="scr" id="ask" hidden style="align-content: end; background: none; padding-bottom: 26px">
+      <div class="b">
+        <button class="main" data-ab="0">Left was better</button><button data-ab="-1">No difference</button
+        ><button class="main" data-ab="1">Right was better</button>
+      </div>
+    </div>
+    <noscript><p>Captain Drift needs JavaScript.</p></noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
